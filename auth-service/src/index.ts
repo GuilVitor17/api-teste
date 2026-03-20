@@ -1,5 +1,20 @@
-import app from "./app";
+import 'dotenv/config'
+import express from "express";
+import cors from "cors";
+import authRoutes from "./controllers/routes";
 
-app.listen(8082, () => {
-  console.log("🚀 Server running on port 8082");
+const app = express();
+
+app.use(cors({
+  origin: "*",
+}));
+
+app.use(express.json());
+
+app.use("/auth", authRoutes);
+
+const port = 3000;
+
+app.listen(port, () => {
+  console.log('Server rodando na porta', port);
 });
