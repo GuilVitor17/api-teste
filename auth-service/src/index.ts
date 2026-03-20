@@ -13,7 +13,7 @@ app.use(express.json());
 
 app.use("/auth", authRoutes);
 
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
   console.log('Server rodando na porta', port);
